@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { ProblemMeta } from "../../types";
 import leetcodeIcon from "../assets/icons/devicon-leetcode.svg";
+import MarkdownMenu from "./MarkdownMenu.vue";
 
 defineProps<{
   problem: ProblemMeta;
@@ -16,6 +17,11 @@ function frequencyDots(value: number) {
   <header class="problem-header">
     <div class="problem-header__title-row">
       <h1>#{{ problem.number }} - {{ problem.title }}</h1>
+      <MarkdownMenu
+        :number="problem.number"
+        :title="problem.title"
+        :slug="problem.slug"
+      />
     </div>
     <div class="problem-header__meta-row">
       <span

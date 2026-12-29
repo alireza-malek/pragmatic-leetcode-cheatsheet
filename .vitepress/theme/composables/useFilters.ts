@@ -102,7 +102,11 @@ export function useFilters(problems: () => ProblemMeta[]) {
           problem.topics.map((value) => value.toLowerCase()).includes(topic.toLowerCase()),
         )
       const frequencyMatch = (problem.frequency || 1) >= minFrequency.value
-      const searchMatch = query.length === 0 || problem.title.toLowerCase().includes(query)
+      const searchMatch =
+        query.length === 0 ||
+        problem.title.toLowerCase().includes(query) ||
+        String(problem.number).includes(query) ||
+        (problem.searchText?.includes(query) ?? false)
       return difficultyMatch && topicMatch && frequencyMatch && searchMatch
     })
   })

@@ -31,6 +31,16 @@ const solution = computed(
   () => problemSolutions.value[displayLanguage.value] || { raw: "", html: "" },
 );
 
+function renderInlineCode(text: string): string {
+  const escaped = text
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+  return escaped.replace(/`([^`]+)`/g, "<code>$1</code>");
+}
+
 function toggleOpen() {
   open.value = !open.value;
 
@@ -60,18 +70,27 @@ async function scrollHeaderIntoView() {
   window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
 }
 
-function isTypingTarget(target: EventTarget | null): boolean {
+function isInteractiveTarget(target: EventTarget | null): boolean {
   const el = target as HTMLElement | null;
   if (!el) return false;
   if (el.isContentEditable) return true;
   const tag = el.tagName;
-  return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+  if (
+    tag === "INPUT" ||
+    tag === "TEXTAREA" ||
+    tag === "SELECT" ||
+    tag === "BUTTON" ||
+    tag === "A"
+  ) {
+    return true;
+  }
+  return Boolean(el.closest?.('button, a, [role="menuitem"]'));
 }
 
 function onGlobalKeydown(event: KeyboardEvent) {
   if (!(event.key === " " || event.code === "Space")) return;
   if (event.defaultPrevented) return;
-  if (isTypingTarget(event.target)) return;
+  if (isInteractiveTarget(event.target)) return;
   event.preventDefault();
   toggleOpen();
 }
@@ -185,13 +204,13 @@ watch(
           class="solution-meta"
         >
           <p v-if="props.approach">
-            <strong>Approach:</strong> {{ props.approach }}
+            <strong>Approach:</strong> <span v-html="renderInlineCode(props.approach)" />
           </p>
           <p v-if="props.time">
-            <strong>Time:</strong> {{ props.time }}
+            <strong>Time:</strong> <span v-html="renderInlineCode(props.time)" />
           </p>
           <p v-if="props.space">
-            <strong>Space:</strong> {{ props.space }}
+            <strong>Space:</strong> <span v-html="renderInlineCode(props.space)" />
           </p>
         </div>
 
