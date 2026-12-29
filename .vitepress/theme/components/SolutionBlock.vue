@@ -70,18 +70,27 @@ async function scrollHeaderIntoView() {
   window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
 }
 
-function isTypingTarget(target: EventTarget | null): boolean {
+function isInteractiveTarget(target: EventTarget | null): boolean {
   const el = target as HTMLElement | null;
   if (!el) return false;
   if (el.isContentEditable) return true;
   const tag = el.tagName;
-  return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+  if (
+    tag === "INPUT" ||
+    tag === "TEXTAREA" ||
+    tag === "SELECT" ||
+    tag === "BUTTON" ||
+    tag === "A"
+  ) {
+    return true;
+  }
+  return Boolean(el.closest?.('button, a, [role="menuitem"]'));
 }
 
 function onGlobalKeydown(event: KeyboardEvent) {
   if (!(event.key === " " || event.code === "Space")) return;
   if (event.defaultPrevented) return;
-  if (isTypingTarget(event.target)) return;
+  if (isInteractiveTarget(event.target)) return;
   event.preventDefault();
   toggleOpen();
 }

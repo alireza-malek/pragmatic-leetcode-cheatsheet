@@ -8,7 +8,7 @@ function stripMarkdownForSearch(raw: string): string {
     .replace(/<\/?(?:ProblemPage|template)[^>]*>/gi, ' ') // wrapper tags
     .replace(/<[^>]+>/g, ' ') // other HTML tags
     .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') // markdown links
-    .replace(/[`*_~#|>-]+/g, ' ') // markdown punctuation
+    .replace(/[`*~#|>-]+/g, ' ') // markdown punctuation (preserve underscores in identifiers)
     .replace(/\s+/g, ' ')
     .trim()
 }

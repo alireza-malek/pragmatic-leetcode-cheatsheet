@@ -14,14 +14,10 @@ const copying = ref(false);
 const containerEl = ref<HTMLElement | null>(null);
 let copyResetTimer: ReturnType<typeof setTimeout> | null = null;
 
+const origin = ref("https://alireza-malek.github.io");
 const mdPath = computed(() => withBase(`/problems/${props.slug}.md`));
 
-const fullMdUrl = computed(() => {
-  if (typeof window !== "undefined" && window.location?.origin) {
-    return `${window.location.origin}${mdPath.value}`;
-  }
-  return `https://alireza-malek.github.io${mdPath.value}`;
-});
+const fullMdUrl = computed(() => `${origin.value}${mdPath.value}`);
 
 const llmPrompt = computed(() =>
   `Read ${fullMdUrl.value} and help me understand LeetCode #${props.number} (${props.title}) — walk me through the intuition, key edge cases, and optimal solution.`,
@@ -79,6 +75,9 @@ function onKeydown(event: KeyboardEvent) {
 }
 
 onMounted(() => {
+  if (window.location?.origin) {
+    origin.value = window.location.origin;
+  }
   document.addEventListener("click", onDocumentClick);
   document.addEventListener("keydown", onKeydown);
 });
