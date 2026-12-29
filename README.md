@@ -7,7 +7,7 @@ Designed for fast interview prep — focus on recognizing patterns, applying opt
 ## Features
 
 - **Pattern-grouped problems** — organized by core algorithmic topics (arrays, trees, graphs, DP, etc.) to build intuition over memorization.
-- **Multi-language solutions** — consistent implementations across **TypeScript**, **Python**, **Java**, **Go**, **C++**, **Ruby**, **C#**, **PHP**, with inline comments explaining critical steps.
+- **Multi-language solutions** — consistent implementations across **TypeScript**, **Python**, **Java**, **Go**, **C++**, **Rust**, **Ruby**, **C#**, **PHP**, with inline comments explaining critical steps.
 - **Complexity analysis** — approach, time, and space breakdowns for the primary solution.
 - **Alternative approaches** — when relevant, a brief table comparing other methods and explaining why the primary solution is preferred (e.g., better time complexity, simpler implementation, or more interview-friendly).
 - **Local search** — full-text search across all problems.

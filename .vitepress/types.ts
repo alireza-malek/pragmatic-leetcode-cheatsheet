@@ -12,10 +12,11 @@ export type ProblemMeta = {
   difficulty: Difficulty
   topics: string[]
   frequency: number
-  leetcode: { id: number | null; url: string }
+  leetcode: { id: string | null; url: string }
   examples: Example[]
   approach: string
   time: string
   space: string
   link: string
+  searchText?: string
 }

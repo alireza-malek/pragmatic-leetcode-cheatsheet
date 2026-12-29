@@ -31,6 +31,16 @@ const solution = computed(
   () => problemSolutions.value[displayLanguage.value] || { raw: "", html: "" },
 );
 
+function renderInlineCode(text: string): string {
+  const escaped = text
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+  return escaped.replace(/`([^`]+)`/g, "<code>$1</code>");
+}
+
 function toggleOpen() {
   open.value = !open.value;
 
@@ -185,13 +195,13 @@ watch(
           class="solution-meta"
         >
           <p v-if="props.approach">
-            <strong>Approach:</strong> {{ props.approach }}
+            <strong>Approach:</strong> <span v-html="renderInlineCode(props.approach)" />
           </p>
           <p v-if="props.time">
-            <strong>Time:</strong> {{ props.time }}
+            <strong>Time:</strong> <span v-html="renderInlineCode(props.time)" />
           </p>
           <p v-if="props.space">
-            <strong>Space:</strong> {{ props.space }}
+            <strong>Space:</strong> <span v-html="renderInlineCode(props.space)" />
           </p>
         </div>
 
